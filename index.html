@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="LuxeSpace Interiors creates premium luxury interior design experiences with timeless elegance and modern function."
+  />
+  <title>LuxeSpace Interiors | Premium Interior Design</title>
+
+  <!-- Elegant serif + modern body font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ========================================
+       1) ROOT TOKENS / GLOBAL BASE
+    ======================================== */
+    :root {
+      --bg: #faf9f6;
+      --text: #1a1a1a;
+      --accent: #c6a27e;
+      --secondary: #e8e6e1;
+      --surface: rgba(255, 255, 255, 0.68);
+      --surface-strong: rgba(255, 255, 255, 0.82);
+      --overlay: rgba(0, 0, 0, 0.38);
+      --shadow-soft: 0 14px 40px rgba(26, 26, 26, 0.09);
+      --shadow-lift: 0 20px 46px rgba(26, 26, 26, 0.16);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --transition: 280ms ease;
+      --container: min(1160px, 92vw);
+      --header-height: 74px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(198, 162, 126, 0.1), transparent 34%),
+        radial-gradient(circle at 90% 86%, rgba(26, 26, 26, 0.07), transparent 35%),
+        var(--bg);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: "Playfair Display", serif;
+      color: var(--text);
+      letter-spacing: 0.02em;
+      margin: 0 0 0.8rem;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 8vw, 5.2rem);
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 5.4vw, 3rem);
+    }
+
+    h3 {
+      font-size: clamp(1.12rem, 4vw, 1.45rem);
+    }
+
+    p {
+      margin: 0 0 1rem;
+      color: rgba(26, 26, 26, 0.77);
+      font-size: clamp(0.95rem, 2.8vw, 1.02rem);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    section {
+      padding: clamp(5rem, 10vw, 7.2rem) 0;
+      scroll-margin-top: calc(var(--header-height) + 18px);
+    }
+
+    .container {
+      width: var(--container);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-head p {
+      max-width: 62ch;
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.56);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.82rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 500;
+      font-size: 0.94rem;
+      letter-spacing: 0.02em;
+      transition:
+        transform var(--transition),
+        background-color var(--transition),
+        color var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+      cursor: pointer;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(125deg, var(--accent), #b7916a);
+      box-shadow: 0 12px 28px rgba(198, 162, 126, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 16px 32px rgba(198, 162, 126, 0.45);
+    }
+
+    .btn-secondary {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-dark {
+      color: #fff;
+      background: #1a1a1a;
+      border-color: #1a1a1a;
+    }
+
+    .btn-dark:hover {
+      transform: scale(1.05);
+      background: #2a2a2a;
+    }
+
+    /* Custom scrollbar for premium polish */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #b79a7b #efede8;
+    }
+
+    *::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: #efede8;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--accent), #b18b64);
+      border-radius: 999px;
+    }
+
+    /* ========================================
+       2) NAVBAR
+    ======================================== */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      height: var(--header-height);
+      z-index: 1100;
+      transition: background-color var(--transition), box-shadow var(--transition), border-color var(--transition);
+      border-bottom: 1px solid transparent;
+      background: transparent;
+    }
+
+    .site-header.scrolled {
+      background: rgba(250, 249, 246, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom-color: rgba(26, 26, 26, 0.08);
+      box-shadow: 0 6px 18px rgba(26, 26, 26, 0.08);
+    }
+
+    .nav-row {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+      color: #fff;
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+
+    .site-header.scrolled .brand {
+      color: var(--text);
+    }
+
+    .nav-menu {
+      position: absolute;
+      top: calc(var(--header-height) + 8px);
+      left: 4%;
+      right: 4%;
+      border-radius: var(--radius-md);
+      padding: 0.8rem;
+      display: grid;
+      gap: 0.4rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity var(--transition), transform var(--transition);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .nav-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .nav-menu a {
+      padding: 0.65rem 0.7rem;
+      border-radius: 8px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a:focus-visible {
+      background: rgba(232, 230, 225, 0.75);
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .site-header.scrolled .menu-toggle {
+      border-color: rgba(26, 26, 26, 0.2);
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      width: 20px;
+      height: 2px;
+      border-radius: 3px;
+      background: #fff;
+      display: block;
+      transition: transform var(--transition), opacity var(--transition), background-color var(--transition);
+    }
+
+    .site-header.scrolled .menu-toggle span,
+    .site-header.scrolled .menu-toggle span::before,
+    .site-header.scrolled .menu-toggle span::after {
+      background: var(--text);
+    }
+
+    .menu-toggle span::before {
+      transform: translateY(-6px);
+    }
+
+    .menu-toggle span::after {
+      transform: translateY(4px);
+    }
+
+    .menu-toggle.open span {
+      background: transparent;
+    }
+
+    .menu-toggle.open span::before {
+      transform: translateY(0) rotate(45deg);
+    }
+
+    .menu-toggle.open span::after {
+      transform: translateY(-2px) rotate(-45deg);
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    /* ========================================
+       3) HERO SECTION (IMMERSIVE + PARALLAX)
+    ======================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      transform: translateY(0);
+      will-change: transform;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 110%;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(0, 0, 0, 0.64) 8%, rgba(0, 0, 0, 0.42) 52%, rgba(0, 0, 0, 0.2) 100%);
+      z-index: 1;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      width: min(780px, 92vw);
+      color: #fff;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroIntro 900ms ease 200ms forwards;
+    }
+
+    .hero-content h1 {
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 58ch;
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    @keyframes heroIntro {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========================================
+       4) PORTFOLIO (MASONRY + LIGHTBOX)
+    ======================================== */
+    .portfolio .section-head {
+      margin-bottom: 2rem;
+    }
+
+    .masonry-grid {
+      columns: 1;
+      column-gap: 1rem;
+    }
+
+    .masonry-item {
+      position: relative;
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      background: #ddd;
+    }
+
+    .masonry-item img {
+      width: 100%;
+      transition: transform 620ms ease;
+    }
+
+    .masonry-item:hover img,
+    .masonry-item:focus-visible img {
+      transform: scale(1.08);
+    }
+
+    .masonry-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      color: #fff;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0.12));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .masonry-item:hover .masonry-overlay,
+    .masonry-item:focus-visible .masonry-overlay {
+      opacity: 1;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1500;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 1rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      width: min(980px, 100%);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #111;
+      position: relative;
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 84vh;
+      object-fit: cover;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.85);
+      color: #111;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* ========================================
+       5) SERVICES
+    ======================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .service-card {
+      border-radius: var(--radius-lg);
+      padding: 1.3rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .icon-wrap {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.85rem;
+      background: rgba(198, 162, 126, 0.18);
+      color: #a8845f;
+    }
+
+    .icon {
+      width: 26px;
+      height: 26px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+    }
+
+    /* ========================================
+       6) ABOUT SPLIT LAYOUT
+    ======================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .about-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .about-copy {
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* ========================================
+       7) TESTIMONIALS
+    ======================================== */
+    .testimonials-shell {
+      width: min(820px, 100%);
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .testimonial-track {
+      position: relative;
+      min-height: 220px;
+    }
+
+    .testimonial {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 420ms ease, transform 420ms ease;
+      text-align: center;
+      display: grid;
+      place-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem;
+    }
+
+    .testimonial.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stars {
+      color: #a8845f;
+      letter-spacing: 0.08em;
+      font-size: 1rem;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .testimonial-dots {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 0.9rem;
+    }
+
+    .testimonial-dots button {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(26, 26, 26, 0.2);
+      cursor: pointer;
+      transition: transform var(--transition), background-color var(--transition);
+    }
+
+    .testimonial-dots button.active {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+
+    /* ========================================
+       8) CTA STRIP
+    ======================================== */
+    .cta-strip {
+      padding: clamp(4.4rem, 8vw, 6rem) 0;
+    }
+
+    .cta-box {
+      border-radius: calc(var(--radius-lg) + 2px);
+      padding: clamp(1.7rem, 4vw, 2.8rem);
+      background:
+        linear-gradient(130deg, rgba(198, 162, 126, 0.96), rgba(170, 139, 106, 0.95)),
+        var(--accent);
+      color: #fff;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cta-box h2,
+    .cta-box p {
+      color: #fff;
+    }
+
+    .cta-box p {
+      max-width: 62ch;
+      margin: 0 auto 1.2rem;
+      opacity: 0.94;
+    }
+
+    /* ========================================
+       9) CONTACT WITH FLOATING LABELS
+    ======================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .field {
+      position: relative;
+      margin-bottom: 0.95rem;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(26, 26, 26, 0.18);
+      border-radius: 12px;
+      min-height: 48px;
+      padding: 1rem 0.82rem 0.6rem;
+      background: rgba(255, 255, 255, 0.9);
+      font: inherit;
+      color: var(--text);
+    }
+
+    .field textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .field label {
+      position: absolute;
+      left: 0.8rem;
+      top: 0.9rem;
+      font-size: 0.9rem;
+      color: rgba(26, 26, 26, 0.58);
+      background: #fff;
+      padding: 0 0.28rem;
+      transition: transform var(--transition), font-size var(--transition), color var(--transition), top var(--transition);
+      pointer-events: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: 2px solid rgba(198, 162, 126, 0.28);
+      border-color: var(--accent);
+    }
+
+    .field input:focus + label,
+    .field input:not(:placeholder-shown) + label,
+    .field textarea:focus + label,
+    .field textarea:not(:placeholder-shown) + label {
+      top: -0.55rem;
+      transform: translateY(0);
+      font-size: 0.75rem;
+      color: #9f7d5a;
+    }
+
+    .error {
+      min-height: 1rem;
+      color: #a73d3d;
+      font-size: 0.8rem;
+      margin-top: 0.22rem;
+    }
+
+    .form-note {
+      margin-top: 0.6rem;
+      font-weight: 500;
+      color: #8f7050;
+    }
+
+    .contact-map {
+      min-height: 360px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      background:
+        linear-gradient(to bottom, rgba(26, 26, 26, 0.06), rgba(26, 26, 26, 0.3)),
+        url("https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80") center/cover;
+    }
+
+    .map-chip {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 0.55rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: var(--text);
+      box-shadow: 0 8px 24px rgba(26, 26, 26, 0.14);
+    }
+
+    /* ========================================
+       10) FOOTER
+    ======================================== */
+    .site-footer {
+      background: #1a1a1a;
+      color: rgba(255, 255, 255, 0.88);
+      padding: 2.8rem 0 2rem;
+      margin-top: 1rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+
+    .footer-title {
+      color: #fff;
+      margin-bottom: 0.5rem;
+      font-family: "Playfair Display", serif;
+      letter-spacing: 0.03em;
+    }
+
+    .footer-links,
+    .footer-contact {
+      display: grid;
+      gap: 0.38rem;
+    }
+
+    .footer-links a,
+    .footer-contact a {
+      color: rgba(255, 255, 255, 0.78);
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover,
+    .footer-contact a:hover {
+      color: var(--accent);
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.52rem;
+      margin-top: 0.65rem;
+    }
+
+    .socials a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
+    }
+
+    .socials a:hover {
+      transform: translateY(-2px);
+      background: rgba(198, 162, 126, 0.2);
+      border-color: var(--accent);
+    }
+
+    .footer-bottom {
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 0.95rem;
+      text-align: center;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.64);
+    }
+
+    /* ========================================
+       11) REVEAL ANIMATIONS
+    ======================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========================================
+       12) RESPONSIVE BREAKPOINTS
+    ======================================== */
+    @media (min-width: 640px) {
+      .masonry-grid {
+        columns: 2;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.3fr 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 920px) {
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-menu {
+        position: static;
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+        display: flex;
+        align-items: center;
+        gap: 0.24rem;
+        padding: 0;
+        box-shadow: none;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border: 0;
+      }
+
+      .nav-menu a {
+        color: #fff;
+      }
+
+      .site-header.scrolled .nav-menu a {
+        color: var(--text);
+      }
+
+      .nav-cta {
+        display: inline-flex;
+      }
+
+      .masonry-grid {
+        columns: 3;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1.02fr 0.98fr;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .masonry-grid {
+        columns: 4;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================
+       NAVBAR
+  ========================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-row">
+      <a href="#home" class="brand" aria-label="LuxeSpace Interiors Home">LuxeSpace Interiors</a>
+
+      <nav id="nav-menu" class="nav-menu glass" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#contact" class="btn btn-primary nav-cta">Book Consultation</a>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================
+         HERO SECTION
+    ========================================= -->
+    <section id="home" class="hero">
+      <div class="hero-media" id="hero-media" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=2200&q=80"
+          alt="Luxury interior hero"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <h1>Designing Spaces That Inspire</h1>
+          <p>
+            We craft cinematic interiors with calm luxury, intentional materials, and timeless modern
+            elegance tailored to your way of living.
+          </p>
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn btn-primary">View Portfolio</a>
+            <a href="#contact" class="btn btn-secondary">Book Consultation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         PORTFOLIO / MASONRY SHOWCASE
+    ========================================= -->
+    <section id="portfolio" class="portfolio reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>Portfolio Showcase</h2>
+          <p>
+            Signature spaces curated for high-end living, where architecture, light, and texture come
+            together with precision.
+          </p>
+        </div>
+
+        <div class="masonry-grid" id="masonry-grid">
+          <article class="masonry-item" tabindex="0" data-large="https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1800&q=85">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=900&q=80" alt="Minimal luxury living room" />
+            <div class="masonry-overlay"><span>View Project</span></div>
+          </article>
+
+          <article class="masonry-item" tabindex="0" data-large="https://images.unsplash.com/photo-1616594039964-3b9f620f9f2e?auto=format&fit=crop&w=1800&q=85">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1616594039964-3b9f620f9f2e?auto=format&fit=crop&w=900&q=80" alt="Soft neutral bedroom design" />
+            <div class="masonry-overlay"><span>View Project</span></div>
+          </article>
+
+          <article class="masonry-item" tabindex="0" data-large="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1800&q=85">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" alt="Marble kitchen with gold fixtures" />
+            <div class="masonry-overlay"><span>View Project</span></div>
+          </article>
+
+          <article class="masonry-item" tabindex="0" data-large="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=1800&q=85">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=900&q=80" alt="Contemporary open plan interior" />
+            <div class="masonry-overlay"><span>View Project</span></div>
+          </article>
+
+          <article class="masonry-item" tabindex="0" data-large="https://images.unsplash.com/photo-1617104551722-3b2d5136644d?auto=format&fit=crop&w=1800&q=85">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1617104551722-3b2d5136644d?auto=format&fit=crop&w=900&q=80" alt="High-end master suite" />
+            <div class="masonry-overlay"><span>View Project</span></div>
+          </article>
+
+          <article class="masonry-item" tabindex="0" data-large="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&w=1800&q=85">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&w=900&q=80" alt="Designer lounge with statement furniture" />
+            <div class="masonry-overlay"><span>View Project</span></div>
+          </article>
+
+          <article class="masonry-item" tabindex="0" data-large="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1800&q=85">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=900&q=80" alt="Luxury dining space with warm tones" />
+            <div class="masonry-overlay"><span>View Project</span></div>
+          </article>
+
+          <article class="masonry-item" tabindex="0" data-large="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1800&q=85">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="Refined neutral interior style" />
+            <div class="masonry-overlay"><span>View Project</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         SERVICES
+    ========================================= -->
+    <section id="services" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>Luxury Design Services</h2>
+          <p>
+            End-to-end design guidance that blends visual sophistication with practical daily comfort.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card glass">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="9" /></svg>
+            </div>
+            <h3>Interior Consultation</h3>
+            <p>Strategic planning sessions to shape the direction, mood, and functionality of your home.</p>
+          </article>
+
+          <article class="service-card glass">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 20V8l8-4 8 4v12" /><path d="M9 20v-6h6v6" /></svg>
+            </div>
+            <h3>Full Home Styling</h3>
+            <p>Furniture, lighting, textiles, and decor curation designed to feel refined and cohesive.</p>
+          </article>
+
+          <article class="service-card glass">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18" /><path d="M7 21V8l5-4 5 4v13" /></svg>
+            </div>
+            <h3>Renovation Planning</h3>
+            <p>Design-ready renovation frameworks balancing architectural impact and investment clarity.</p>
+          </article>
+
+          <article class="service-card glass">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16v16H4z" /><path d="M12 4v16M4 12h16" /></svg>
+            </div>
+            <h3>Space Optimization</h3>
+            <p>Efficient layouts that maximize natural flow, comfort, and everyday usability.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         ABOUT SECTION
+    ========================================= -->
+    <section id="about" class="reveal">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img
+            loading="lazy"
+            src="https://images.unsplash.com/photo-1617098474202-0d0d7f60f6d1?auto=format&fit=crop&w=1400&q=80"
+            alt="Interior designer reviewing plans and finishes"
+          />
+        </div>
+
+        <article class="about-copy glass">
+          <h2>Timeless Interiors, Personal Narratives</h2>
+          <p>
+            We create timeless, functional, and beautiful spaces rooted in your lifestyle and values.
+            Our process combines artistic direction with precise execution to deliver interiors that
+            feel unmistakably yours.
+          </p>
+          <p>
+            From boutique apartments to expansive residences, we shape environments that evoke calm,
+            confidence, and modern luxury.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================
+         TESTIMONIALS
+    ========================================= -->
+    <section class="reveal" id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <h2>Client Testimonials</h2>
+          <p>Trusted by clients who value thoughtful craftsmanship and elevated living.</p>
+        </div>
+
+        <div class="testimonials-shell glass">
+          <div class="testimonial-track" id="testimonial-track">
+            <article class="testimonial active">
+              <p>
+                "LuxeSpace transformed our home into a serene and luxurious retreat. Every detail felt
+                intentional and beautifully resolved."
+              </p>
+              <div class="stars" aria-label="Five stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="testimonial-name">Amelia R.</div>
+            </article>
+
+            <article class="testimonial">
+              <p>
+                "The process was seamless and deeply collaborative. The final result exceeded every
+                expectation we had for our renovation."
+              </p>
+              <div class="stars" aria-label="Five stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="testimonial-name">Daniel K.</div>
+            </article>
+
+            <article class="testimonial">
+              <p>
+                "Sophisticated, warm, and practical. They understood exactly how we wanted our space to
+                feel and delivered perfectly."
+              </p>
+              <div class="stars" aria-label="Five stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="testimonial-name">Sophia L.</div>
+            </article>
+          </div>
+
+          <div class="testimonial-dots" id="testimonial-dots" aria-label="Testimonial slider controls">
+            <button type="button" class="active" aria-label="Show testimonial 1"></button>
+            <button type="button" aria-label="Show testimonial 2"></button>
+            <button type="button" aria-label="Show testimonial 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         CTA SECTION
+    ========================================= -->
+    <section class="cta-strip reveal">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to Transform Your Space?</h2>
+          <p>
+            Book a private consultation and start your design journey with a studio focused on luxury,
+            precision, and timeless impact.
+          </p>
+          <a href="#contact" class="btn btn-dark">Book Your Consultation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         CONTACT SECTION
+    ========================================= -->
+    <section id="contact" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact Our Studio</h2>
+          <p>Share your project goals and we will respond with a tailored next step.</p>
+        </div>
+
+        <div class="contact-grid">
+          <form id="contact-form" class="contact-card glass" novalidate>
+            <div class="field">
+              <input id="name" name="name" type="text" placeholder=" " autocomplete="name" />
+              <label for="name">Name</label>
+              <div class="error" id="name-error"></div>
+            </div>
+
+            <div class="field">
+              <input id="email" name="email" type="email" placeholder=" " autocomplete="email" />
+              <label for="email">Email</label>
+              <div class="error" id="email-error"></div>
+            </div>
+
+            <div class="field">
+              <input id="phone" name="phone" type="tel" placeholder=" " autocomplete="tel" />
+              <label for="phone">Phone</label>
+              <div class="error" id="phone-error"></div>
+            </div>
+
+            <div class="field">
+              <textarea id="message" name="message" placeholder=" "></textarea>
+              <label for="message">Message</label>
+              <div class="error" id="message-error"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Inquiry</button>
+            <div class="form-note" id="form-note" aria-live="polite"></div>
+          </form>
+
+          <div class="contact-map" role="img" aria-label="Map placeholder showing LuxeSpace studio location">
+            <span class="map-chip">Studio Location: Design District</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================
+       FOOTER
+  ========================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">LuxeSpace Interiors</div>
+          <p>
+            Premium interior design studio creating elegant, immersive homes with refined materiality
+            and modern comfort.
+          </p>
+          <div class="socials" aria-label="Social links">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Pinterest">PI</a>
+            <a href="#" aria-label="LinkedIn">IN</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-title">Quick Links</div>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-title">Contact</div>
+          <div class="footer-contact">
+            <a href="tel:+11234567890">+1 (123) 456-7890</a>
+            <a href="mailto:hello@luxespaceinteriors.com">hello@luxespaceinteriors.com</a>
+            <span>105 Design Avenue, Suite 8</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">&copy; <span id="year"></span> LuxeSpace Interiors. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- ========================================
+       LIGHTBOX MODAL
+  ========================================= -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Portfolio image preview">
+    <div class="lightbox-card">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close image preview">&times;</button>
+      <img id="lightbox-image" src="" alt="Expanded portfolio view" />
+    </div>
+  </div>
+
+  <script>
+    // ========================================
+    // MOBILE NAV TOGGLE
+    // ========================================
+    const menuToggle = document.getElementById("menu-toggle");
+    const navMenu = document.getElementById("nav-menu");
+
+    menuToggle.addEventListener("click", () => {
+      const open = navMenu.classList.toggle("open");
+      menuToggle.classList.toggle("open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+
+    navMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("open");
+        menuToggle.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+      });
+    });
+
+    // ========================================
+    // NAVBAR SCROLL STATE
+    // ========================================
+    const siteHeader = document.getElementById("site-header");
+    const updateHeaderState = () => {
+      siteHeader.classList.toggle("scrolled", window.scrollY > 20);
+    };
+    updateHeaderState();
+    window.addEventListener("scroll", updateHeaderState, { passive: true });
+
+    // ========================================
+    // SUBTLE HERO PARALLAX
+    // ========================================
+    const heroMedia = document.getElementById("hero-media");
+    let ticking = false;
+
+    const runParallax = () => {
+      const offset = window.scrollY * 0.22;
+      heroMedia.style.transform = "translateY(" + offset + "px)";
+      ticking = false;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(runParallax);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    // ========================================
+    // SCROLL REVEAL ANIMATIONS
+    // ========================================
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.17 }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // ========================================
+    // PORTFOLIO LIGHTBOX
+    // ========================================
+    const masonryItems = document.querySelectorAll(".masonry-item");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const lightboxClose = document.getElementById("lightbox-close");
+
+    const openLightbox = (src, alt) => {
+      lightboxImage.src = src;
+      lightboxImage.alt = alt;
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    };
+
+    const closeLightbox = () => {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    };
+
+    masonryItems.forEach((item) => {
+      const image = item.querySelector("img");
+      item.addEventListener("click", () => openLightbox(item.dataset.large, image.alt));
+      item.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox(item.dataset.large, image.alt);
+        }
+      });
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
+      }
+    });
+
+    // ========================================
+    // TESTIMONIAL SLIDER
+    // ========================================
+    const testimonials = document.querySelectorAll(".testimonial");
+    const dots = document.querySelectorAll("#testimonial-dots button");
+    let activeIndex = 0;
+    let sliderTimer;
+
+    const showTestimonial = (index) => {
+      testimonials.forEach((item, i) => item.classList.toggle("active", i === index));
+      dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+      activeIndex = index;
+    };
+
+    const startSlider = () => {
+      sliderTimer = window.setInterval(() => {
+        const next = (activeIndex + 1) % testimonials.length;
+        showTestimonial(next);
+      }, 4200);
+    };
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        showTestimonial(index);
+        window.clearInterval(sliderTimer);
+        startSlider();
+      });
+    });
+
+    startSlider();
+
+    // ========================================
+    // BASIC FORM VALIDATION
+    // ========================================
+    const contactForm = document.getElementById("contact-form");
+    const formNote = document.getElementById("form-note");
+
+    const fields = {
+      name: {
+        input: document.getElementById("name"),
+        error: document.getElementById("name-error"),
+        validate: (value) => value.trim().length >= 2,
+        message: "Please enter your full name.",
+      },
+      email: {
+        input: document.getElementById("email"),
+        error: document.getElementById("email-error"),
+        validate: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+        message: "Please enter a valid email address.",
+      },
+      phone: {
+        input: document.getElementById("phone"),
+        error: document.getElementById("phone-error"),
+        validate: (value) => /^[0-9+()\-\s]{7,}$/.test(value.trim()),
+        message: "Please enter a valid phone number.",
+      },
+      message: {
+        input: document.getElementById("message"),
+        error: document.getElementById("message-error"),
+        validate: (value) => value.trim().length >= 10,
+        message: "Please share at least 10 characters about your project.",
+      },
+    };
+
+    const validateField = (field) => {
+      const valid = field.validate(field.input.value);
+      field.error.textContent = valid ? "" : field.message;
+      return valid;
+    };
+
+    Object.values(fields).forEach((field) => {
+      field.input.addEventListener("blur", () => validateField(field));
+    });
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const valid = Object.values(fields).every((field) => validateField(field));
+
+      if (!valid) {
+        formNote.textContent = "Please correct the highlighted fields and try again.";
+        return;
+      }
+
+      formNote.textContent = "Thank you. Your consultation request has been received.";
+      contactForm.reset();
+    });
+
+    // ========================================
+    // FOOTER YEAR
+    // ========================================
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
